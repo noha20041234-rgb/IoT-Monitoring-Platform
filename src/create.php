@@ -2,8 +2,6 @@
 include "connection.php";
 
 ?>
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -33,8 +31,22 @@ include "connection.php";
         
 
         <label>Lieu :</label>
-        <input type="text" name="lieu" >
 
+<select name="lieu">
+    <option value="">tous</option>
+    <?php
+    $Query = "SELECT * FROM location";
+    $result = mysqli_query($con, $Query);
+    $data = mysqli_fetch_all($result);
+    foreach ($data as $location => $value) {
+    ?>
+        <option value="<?= $value[0] ?>">
+            <?= $value[1] ?>
+        </option>
+    <?php
+    }
+    ?>
+</select>
         <button type="submit" name="ajoute">Ajouter</button>
 
     </form>

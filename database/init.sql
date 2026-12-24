@@ -20,12 +20,13 @@ CREATE TABLE Devices (
        ('grace_silva35', '191 Main St', 'Inactive', 2),
       ('jack_silva36', '206 High St', 'Inactive', 3);
  CREATE TABLE Sensors (
-         id INT PRIMARY KEY AUTO_INCREMENT,
-         name VARCHAR(200) NOT NULL,
-         type VARCHAR(200) NOT NULL,
-         unit VARCHAR(20) NOT NULL,
-         device_id INT NOT NULL,
-        FOREIGN KEY (device_id) REFERENCES Devices(id) );
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    type VARCHAR(200) NOT NULL,
+    unit VARCHAR(20) NOT NULL,
+    device_id INT NOT NULL,
+    FOREIGN KEY (device_id) REFERENCES Devices(id)
+    ON DELETE CASCADE);
     INSERT INTO Sensors(name, type, unit, device_id)
      VALUES
      ('Temperature Sensor 1', 'Temperature', 'C', 1),
@@ -34,7 +35,8 @@ CREATE TABLE Devices (
      ('Temperature Sensor 1', 'Temperature', 'Ce', 1),
      ('Pressure Sensor 1', 'Pressure', 'Pa', 3),
      ('Humidity Sensor 2', 'Humidity', '%', 5);
-    CREATE TABLE Measurements(id INT PRIMARY KEY AUTO_INCREMENT,value DECIMAL(10,1) NOT NULL,date DATETIME NOT NULL,sensor_id INT NOT NULL,FOREIGN KEY (sensor_id) REFERENCES Sensors(id));
+    CREATE TABLE Measurements(id INT PRIMARY KEY AUTO_INCREMENT,value DECIMAL(10,1) NOT NULL,date DATETIME NOT NULL,sensor_id INT NOT NULL,
+    FOREIGN KEY (sensor_id) REFERENCES Sensors(id) ON DELETE CASCADE);
 INSERT INTO Measurements(value, date, sensor_id) VALUES
     (25.5, '2026-12-16 08:00:00', 1),
     (62.0, '2026-12-16 09:00:00', 2),
@@ -47,10 +49,17 @@ INSERT INTO Equipment_Groups(name, description) VALUES
      ('Humidity Group', 'Group of humidity monitoring devices'),
      ('Security Group', 'Group of security monitoring devices'),
      ('Energy Group', 'Group of energy monitoring devices');
-CREATE TABLE  Group_Devices(id INT PRIMARY KEY AUTO_INCREMENT,group_id INT NOT NULL,
-device_id INT NOT NULL,
-FOREIGN KEY (group_id) REFERENCES Equipment_Groups(id),
-FOREIGN KEY (device_id) REFERENCES Devices(id));
+CREATE TABLE Group_Devices (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    group_id INT NOT NULL,
+    device_id INT NOT NULL,
+
+    FOREIGN KEY (group_id)
+     REFERENCES Equipment_Groups(id)
+     ON DELETE CASCADE,
+    FOREIGN KEY (device_id)
+     REFERENCES Devices(id)
+     ON DELETE CASCADE);
 INSERT INTO Group_Devices(group_id, device_id) VALUES
      (1,1),
      (1,2),
