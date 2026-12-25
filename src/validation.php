@@ -1,27 +1,18 @@
-<?php
-include "connection.php";
-if(isset($_POST['ajoute'])){
-    if(empty($_POST['name'])){
-        header("Location:create.php");
+<?php include "connection.php";
+require "VALIDE.php";
+if (isset($_POST['ajoute'])) {
+    if (!empty($_SESSION['error'])) {
+        header("Location: create.php");
         exit;
     }
-    if(empty($_POST['number_serie'])){
-        header("Location:create.php");
-        exit;
-    }
-    if(empty($_POST['status'])){
-        header("Location:create.php");
-        exit;
-    }
-    if(empty($_POST['lieu'])){
-        header("Location:create.php");
-        echo "err";
-        exit;
-    }
-    $Query="INSERT INTO Devices (name, number_serie, status, location_id)
-    VALUES('{$_POST['name']}','{$_POST['number_serie']}','{$_POST['status']}','{$_POST['lieu']}')";
+    else {
+     $Query = "UPDATE Devices SET name='{$_POST['name']}', number_serie='{$_POST['number_serie']}',
+      status='{$_POST['status']}', location_id='{$_POST['lieu']}' 
+      WHERE id='{$_POST['id']}'";
     $result = mysqli_query($con, $Query);
-    header("Location:index.php");   
-
+    header("Location: index.php");
+    exit;
+    }
+    
 }
 ?>

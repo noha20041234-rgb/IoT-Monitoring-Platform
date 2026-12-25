@@ -10,7 +10,7 @@ CREATE TABLE Devices (
          id INT PRIMARY KEY AUTO_INCREMENT,
          name VARCHAR(255) NOT NULL,
          number_serie VARCHAR(100) UNIQUE,
-         status VARCHAR(255) NOT NULL,
+         status ENUM('Active','Inactive','Maintenance') NOT NULL,
          location_id INT NOT NULL,
          FOREIGN KEY (location_id) REFERENCES location(id) );
     INSERT INTO Devices (name, number_serie, status, location_id) VALUES

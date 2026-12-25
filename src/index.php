@@ -11,9 +11,32 @@ $Query = "SELECT
         FROM Devices
         INNER JOIN location
         ON Devices.location_id = location.ID";
-
 $result = mysqli_query($con, $Query);
+$queryTotal="SELECT COUNT(*) AS total FROM Devices";
+$rstTotal=mysqli_query($con,$queryTotal);
+$total=mysqli_fetch_assoc($rstTotal)['total'];
+$queryStatus="SELECT status, COUNT(*) AS nombre
+          FROM Devices
+          GROUP BY status";
+$ress=mysqli_query($con, $queryStatus);
+$numStatus=mysqli_fetch_all($ress, MYSQLI_ASSOC);
+var_dump($numStatus);
+$active = 0;
+$inactive = 0;
+$maintenance = 0;
+foreach($numStatus as $row){
+    if($row['status']='Active'){
+        $active=$row['nombre'];
+    }if($row['status']='Inactive'){
+        $inactive=$row['nombre'];
+    }if($row['status']='Maintenance'){
+        $maintenance=$row['nombre'];
+    }
+}
 ?>
+
+
+
 
 
 <!DOCTYPE html>
@@ -91,10 +114,10 @@ $result = mysqli_query($con, $Query);
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-center">
                     <p class="text-gray-500 font-medium">Total Devices</p>
-                    <span class="bg-green-100 text-green-700 p-3 rounded-xl">▦</span>
+                
                 </div>
 
-                <h3 class="text-3xl font-bold text-green-950 mt-5">_</h3>
+                <h3 class="text-3xl font-bold text-green-950 mt-5"><?= $total ?></h3>
 
                 <p class="text-sm text-gray-400 mt-2">
                     Tous les équipements
@@ -109,7 +132,7 @@ $result = mysqli_query($con, $Query);
                     
                 </div>
 
-                <h3 class="text-3xl font-bold text-green-600 mt-5">_</h3>
+                <h3 class="text-3xl font-bold text-green-600 mt-5"><?= $active?></h3>
 
                 <p class="text-sm text-gray-400 mt-2">
                     Équipements actifs
@@ -124,7 +147,7 @@ $result = mysqli_query($con, $Query);
                     
                 </div>
 
-                <h3 class="text-3xl font-bold text-red-500 mt-5">_</h3>
+                <h3 class="text-3xl font-bold text-red-500 mt-5"><?= $inactive?></h3>
 
                 <p class="text-sm text-gray-400 mt-2">
                     Équipements inactifs
@@ -139,7 +162,7 @@ $result = mysqli_query($con, $Query);
                     
                 </div>
 
-                <h3 class="text-3xl font-bold text-yellow-500 mt-5">_</h3>
+                <h3 class="text-3xl font-bold text-yellow-500 mt-5"><?= $maintenance?></h3>
 
                 <p class="text-sm text-gray-400 mt-2">
                     En maintenance
@@ -239,7 +262,7 @@ $result = mysqli_query($con, $Query);
                             <td class="p-4 flex gap-2">
 
     
-    <form action="edit.php" method="POST">
+    <form action="edit.php" method="GET">
         <input type="hidden" name="id" value="<?= $row['id'] ?>">
         <button type="submit"
             class="bg-blue-600 text-white px-3 py-2 rounded-lg">
